@@ -1,51 +1,47 @@
-﻿# 🔐 SecureVault – 8086 Assembly Password Manager
+﻿# SecureVault – 8086 Assembly Password Manager
 
-\<p align="center">   \*\*A Menu-Driven Password Management System Developed Using 8086 Assembly Language\*\* \</p>
+**A Menu-Driven Password Management System Developed Using 8086 Assembly Language**
 
 ## 📌 Overview
 
-SecureVault is an academic semester project developed using 8086 Assembly Language. It is designed to provide a simple and organized environment for managing password records through a menu-driven interface.
+SecureVault is an academic semester project developed using 8086 Assembly Language. It provides a simple and organized environment for managing password records through a menu-driven interface.
 
-The application provides master password authentication and password management operations, including adding, viewing, searching, updating, and deleting stored records.
+The project demonstrates fundamental assembly language concepts, including procedures, file handling, string operations, conditional jumps, and data encryption.
 
-It also demonstrates fundamental security concepts through XOR-based encryption and decryption, along with DOS file handling for persistent data storage.
+## 🎯 Objectives
 
-## 🎯 Project Objectives
-
-- Develop a practical application using 8086 Assembly Language.
+- Develop a password management application using 8086 Assembly Language.
 - Implement master password authentication.
-- Provide essential password management operations.
-- Demonstrate basic encryption and decryption techniques.
-- Implement file-based data storage and retrieval.
-- Apply modular programming using Assembly procedures.
-- Gain practical experience with low-level programming and DOS interrupts.
+- Allow users to add, view, search, update, and delete password records.
+- Store password data in files for future access.
+- Apply basic XOR encryption to stored data.
+- Understand low-level programming and DOS-based file operations.
 
 ## ✨ Features
 
-| Feature                | Description                                             |
-| ---------------------- | ------------------------------------------------------- |
-| Master Login           | Protects access through a master password.              |
-| Account Management     | Provides account registration and login functionality.  |
-| Add Password           | Adds new password records.                              |
-| View Passwords         | Displays stored password records.                       |
-| Search Password        | Searches for a particular record.                       |
-| Update Password        | Modifies existing records.                              |
-| Delete Password        | Removes selected records.                               |
-| Change Master Password | Allows the master password to be changed.               |
-| File Storage           | Stores information for future access.                   |
-| XOR Encryption         | Applies a basic XOR-based transformation to vault data. |
+| Feature | Description |
+|---|---|
+| Master Login | Secure access using a master password. |
+| Account Management | Register and log in using account credentials. |
+| Add Password | Store new website or application credentials. |
+| View Passwords | Display saved password records. |
+| Search Password | Find a specific saved record. |
+| Update Password | Modify existing password records. |
+| Delete Password | Remove unwanted records. |
+| Change Master Password | Update the master password. |
+| File Storage | Save and load records using DOS file handling. |
+| XOR Encryption | Apply basic XOR encryption to stored vault data. |
 
-## 🛠️ Technologies and Tools
+## 🛠️ Technologies & Tools
 
 - **Programming Language:** 8086 Assembly Language
 - **Assembler:** JWasm
-- **Execution Environment:** DOSBox-X
-- **Code Editor:** Visual Studio Code
-- **Command-Line Environment:** PowerShell
-- **Version Control:** Git
-- **Repository Hosting:** GitHub
+- **Emulator:** DOSBox-X
+- **Editor:** Visual Studio Code
+- **Version Control:** Git and GitHub
+- **Platform:** Windows
 
-## 🏗️ Project Structure
+## 📁 Project Structure
 
 ```text
 SecureVault/
@@ -61,10 +57,8 @@ SecureVault/
 │
 ├── tools/
 │   └── JWasm/
-│       └── JWasm.exe
 │
 ├── build/
-│   └── SecureVault.exe
 │
 ├── backups/
 │
@@ -74,64 +68,51 @@ SecureVault/
 
 ## ⚙️ System Architecture
 
-SecureVault follows a modular programming approach. Different source files handle different responsibilities.
+SecureVault is organized into multiple assembly source files. Each file handles a specific responsibility.
 
-| Source File      | Responsibility                          |
-| ---------------- | --------------------------------------- |
-| `main.asm`       | Main program execution and menu control |
-| `login.asm`      | Login and account-related functionality |
-| `password.asm`   | Password record management              |
-| `master.asm`     | Master password operations              |
-| `storage.asm`    | File reading and writing                |
-| `encryption.asm` | XOR encryption and decryption           |
-| `common.asm`     | Common input and output procedures      |
+| File | Responsibility |
+|---|---|
+| `main.asm` | Main program and menu management. |
+| `login.asm` | User registration and login functionality. |
+| `password.asm` | Password record operations. |
+| `master.asm` | Master password management. |
+| `storage.asm` | File storage and retrieval. |
+| `encryption.asm` | XOR encryption and decryption. |
+| `common.asm` | Shared procedures and utility functions. |
 
-## 🔒 Encryption Mechanism
+## 🔐 Encryption Mechanism
 
-SecureVault demonstrates XOR-based encryption using a fixed hexadecimal key:
+SecureVault uses a basic XOR encryption technique to transform stored vault data.
 
-`5AH`
+- Encryption key: `5AH`
+- Each data byte is XORed with the encryption key.
+- The same XOR operation is used to restore the original data.
 
-**Encryption:**
+**Encryption formula:**
 
 ```text
 Encrypted Data = Original Data XOR 5AH
 ```
 
-**Decryption:**
+**Decryption formula:**
 
 ```text
 Original Data = Encrypted Data XOR 5AH
 ```
 
-XOR is a reversible operation. Applying the same key again restores the original data.
+Note: XOR encryption with a fixed key is a basic educational technique and is not suitable for protecting real-world sensitive passwords.
 
-**Security Note:** This is a basic educational encryption implementation. A fixed XOR key does not provide strong protection against modern attacks and should not be used to secure real-world passwords.
+## 💾 File Storage
 
-## 💾 File Handling and Data Storage
+The application uses DOS file handling to save and retrieve information.
 
-The application uses DOS file-handling services to perform operations such as:
+- Master password information is stored separately.
+- Vault password records are stored in a separate file.
+- Saved records can be loaded again when the application starts.
 
-- Creating and opening files.
-- Reading stored information.
-- Writing updated records.
-- Closing files.
+The current implementation uses separate master and vault files rather than a single `.DAT` file.
 
-The current storage design uses separate files for master password information and encrypted vault records:
-
-- `.MST` / `MASTER.TXT` – Master password information.
-- `.TXT` / `VAULT.TXT` – Encrypted password vault records.
-
-A single `.DAT` file per user is a possible future enhancement and is not part of the current implementation.
-
-## 🚀 Compilation and Execution
-
-### Prerequisites
-
-- Windows operating system.
-- JWasm assembler.
-- DOSBox-X.
-- SecureVault project source files.
+## ▶️ Compilation and Execution
 
 ### Step 1: Compile the Project
 
@@ -141,9 +122,9 @@ Open PowerShell in the project directory and execute:
 & ".\tools\JWasm\JWasm.exe" -0 -mz -Fo"build\SecureVault.exe" "src\main.asm"
 ```
 
-### Step 2: Launch DOSBox-X
+### Step 2: Open DOSBox-X
 
-Open DOSBox-X.
+Launch DOSBox-X.
 
 ### Step 3: Mount the Build Directory
 
@@ -151,7 +132,7 @@ Open DOSBox-X.
 mount c C:\SV
 ```
 
-### Step 4: Switch Drive
+### Step 4: Switch to Drive C
 
 ```dos
 c:
@@ -165,67 +146,68 @@ SECURE~1.EXE
 
 ## 🧪 Testing
 
-The following test scenarios can be used to evaluate the application:
+The following test scenarios are relevant to the application:
 
-1. Master password authentication with correct and incorrect credentials.
-2. Adding a new password record.
-3. Viewing saved records.
-4. Searching for an existing record.
-5. Updating a stored record.
-6. Deleting a record.
-7. Changing the master password.
-8. Restarting the application to verify data persistence.
-9. Checking the encrypted vault file.
+| Test Case | Expected Result |
+|---|---|
+| Register a new account | Account credentials are accepted and saved. |
+| Login with valid credentials | Access is granted. |
+| Login with invalid credentials | Access is denied. |
+| Add a password record | New record is saved. |
+| View saved records | Stored records are displayed. |
+| Search for a record | Matching record is displayed. |
+| Update a record | Existing record is modified. |
+| Delete a record | Selected record is removed. |
+| Change master password | Master password is updated. |
+| Restart application | Previously saved data can be loaded. |
 
 ## ⚠️ Limitations
 
-- The application uses a text-based DOS interface.
-- XOR encryption uses a fixed key and is not suitable for production security.
-- Storage uses separate master-password and vault files.
-- The application is intended for academic and educational purposes.
+- Developed specifically for the 8086 architecture.
+- Uses a text-based DOS interface.
+- XOR encryption with a fixed key provides limited security.
+- The application is intended for academic learning rather than real-world password storage.
 
-## 🔮 Future Enhancements
+## 🚀 Future Enhancements
 
-- Implement stronger encryption algorithms.
-- Introduce a single `.DAT` storage file per user.
-- Improve input validation and error handling.
-- Expand password record capacity.
-- Improve the user interface.
-- Implement secure backup and recovery features.
+- Stronger encryption techniques.
+- Improved user interface.
+- Single-file account-based data storage.
+- Better input validation and error handling.
+- Enhanced account and data management.
 
 ## 📚 Learning Outcomes
 
-This project provides practical experience in:
+Through this project, we gained practical experience with:
 
 - 8086 Assembly Language programming.
-- Registers and memory management.
+- Registers, memory addressing, and instructions.
 - Procedures and modular programming.
-- DOS interrupts and system calls.
-- File handling.
-- Conditional jumps and loops.
-- Basic encryption and decryption.
-- Compilation and debugging.
+- Conditional and unconditional jumps.
+- DOS interrupt-based input/output.
+- File creation, reading, writing, and deletion.
+- Basic XOR encryption.
+- Debugging and testing assembly programs.
 - Git and GitHub version control.
 
 ## 👥 Project Information
 
-**Project Name:** SecureVault – 8086 Assembly Password Manager
+- **Project Name:** SecureVault
+- **Course:** Computer Organization and Assembly Language (COAL)
+- **Project Type:** Semester Project
+- **Programming Language:** 8086 Assembly Language
+- **Team Size:** 4 Members
 
-**Project Type:** Computer Organization and Assembly Language (COAL) Semester Project
+## 🔗 Repository
 
-**Repository:** [SecureVault on GitHub](https://github.com/malikumair106/SecureVault-)
-
-**Team Size:** 4 Members
+[SecureVault – GitHub Repository](https://github.com/malikumair106/SecureVault-)
 
 ## 📝 Conclusion
 
-SecureVault demonstrates the development of a password management application using 8086 Assembly Language. It combines authentication, password record management, file handling, modular programming, and basic encryption.
+SecureVault demonstrates how a basic password management system can be developed using 8086 Assembly Language. It combines authentication, password record management, file handling, and basic encryption in a modular application.
 
-The project provides practical exposure to low-level software development and demonstrates how fundamental computer architecture and programming concepts can be applied to build a functional application.
+The project helped us understand low-level programming concepts and gain practical experience in developing a complete assembly language application.
 
 ---
 
-\<p align="center">
-&#x20; \*\*Developed as an academic COAL Semester Project\*\*
-\</p>
-
+**Developed as an academic COAL Semester Project**
