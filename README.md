@@ -20,7 +20,7 @@ The project demonstrates fundamental assembly language concepts, including proce
 ## ✨ Features
 
 | Feature | Description |
-|---|---|
+
 | Master Login | Secure access using a master password. |
 | Account Management | Register and log in using account credentials. |
 | Add Password | Store new website or application credentials. |
